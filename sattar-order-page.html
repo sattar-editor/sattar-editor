@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Sattar Video Editor — reel edit ka order WhatsApp par bhejo. Basic ₹249, Standard ₹400, Premium ₹549." />
+<link rel="icon" href="data:," />
+<title>Sattar Video Editor — Reel Edit Order Karo</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f7f3ea;
+    color: #171512;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .serif { font-family: Georgia, "Times New Roman", Times, serif; }
+  button, input, textarea, label.chip, label.plan { min-height: 48px; }
+  ::selection { background: #171512; color: #f7f3ea; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
+
+  /* ---------- Masthead ---------- */
+  .topline {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 0 10px; font-size: 13px; color: #57503f;
+  }
+  .topline a { color: #171512; font-weight: 700; text-decoration: none; border-bottom: 1px solid #171512; }
+  .masthead { border-top: 3px solid #171512; padding-top: 4px; }
+  .masthead .inner { border-top: 1px solid #171512; padding: 26px 0 22px; }
+  .masthead h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400; line-height: .98; letter-spacing: -.5px;
+    font-size: clamp(46px, 13.5vw, 84px);
+  }
+  .masthead h1 em { font-style: italic; }
+  .masthead .deck {
+    margin: 18px 0 0; max-width: 520px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(19px, 5vw, 23px); line-height: 1.45; color: #33302a;
+  }
+  .masthead .deck b { font-weight: 700; }
+
+  /* rate strip — like a printed price list */
+  .rates { border-top: 1px solid #171512; border-bottom: 3px double #171512; margin-top: 26px; }
+  .rates .row {
+    display: flex; align-items: baseline; gap: 10px; padding: 11px 2px;
+    border-bottom: 1px solid #d8d0bd;
+  }
+  .rates .row:last-child { border-bottom: none; }
+  .rates .rname { font-family: Georgia, "Times New Roman", Times, serif; font-size: 19px; }
+  .rates .rdesc { color: #57503f; font-size: 13.5px; }
+  .rates .leader { flex: 1; border-bottom: 2px dotted #b9b09a; transform: translateY(-4px); min-width: 18px; }
+  .rates .rprice { font-family: Georgia, "Times New Roman", Times, serif; font-size: 21px; font-weight: 700; white-space: nowrap; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 44px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px;
+    border-bottom: 2px solid #171512; padding-bottom: 10px; margin-bottom: 6px;
+  }
+  .sec-head .no {
+    font-family: Georgia, "Times New Roman", Times, serif; font-style: italic;
+    font-size: 17px; color: #14532d;
+  }
+  .sec-head h2 {
+    margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400; font-size: clamp(26px, 7vw, 34px); line-height: 1.15;
+  }
+
+  /* how it works */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    display: flex; gap: 18px; padding: 16px 2px;
+    border-bottom: 1px solid #d8d0bd; align-items: baseline;
+  }
+  .steps .n {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 30px; line-height: 1; color: #14532d; flex: none; width: 44px;
+  }
+  .steps h3 { margin: 0 0 3px; font-size: 17px; font-weight: 700; }
+  .steps p { margin: 0; color: #454138; font-size: 15px; }
+
+  /* ---------- Form ---------- */
+  .field { padding: 20px 0 4px; border-bottom: 1px solid #d8d0bd; }
+  .field:last-of-type { border-bottom: none; }
+  .field > label, .field > .label {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 17px; font-weight: 700; margin-bottom: 12px;
+  }
+  .field .fno {
+    font-family: Georgia, "Times New Roman", Times, serif; font-style: italic;
+    font-weight: 400; font-size: 15px; color: #14532d; flex: none;
+  }
+  .field .optional { color: #57503f; font-weight: 400; font-size: 14px; }
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%; background: #fffdf6; border: 1px solid #171512; border-radius: 3px;
+    color: #171512; font-size: 17px; padding: 14px 15px; font-family: inherit; outline: none;
+  }
+  textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid #14532d; outline-offset: 1px; }
+  input::placeholder, textarea::placeholder { color: #8a8271; }
+  input.invalid { border-color: #a31621; outline: 1px solid #a31621; }
+  .error { display: none; color: #a31621; font-size: 14.5px; font-weight: 700; margin: 9px 0 4px; }
+  .error.show { display: block; }
+  .field .pad { padding-bottom: 16px; }
+
+  /* video type chips — printed tags, not pills */
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; padding-bottom: 16px; }
+  .chips input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
+  label.chip {
+    display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 3px;
+    background: #fffdf6; border: 1px solid #171512; font-size: 15.5px; font-weight: 600;
+    color: #171512; cursor: pointer; user-select: none;
+  }
+  .chips input:checked + label.chip { background: #171512; color: #f7f3ea; }
+  .chips input:focus-visible + label.chip,
+  .plans input:focus-visible + label.plan { outline: 2px solid #14532d; outline-offset: 2px; }
+
+  /* plans — editorial price rows */
+  .plans { display: grid; gap: 0; padding-bottom: 8px; }
+  label.plan {
+    display: flex; align-items: flex-start; gap: 14px; cursor: pointer; user-select: none;
+    padding: 16px 12px; border: 1px solid transparent; border-bottom: 1px solid #d8d0bd;
+    border-radius: 3px; margin: 0 -12px;
+  }
+  label.plan:last-child { border-bottom-color: transparent; }
+  label.plan .dot {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 5px;
+    border: 1.5px solid #171512; position: relative; background: #fffdf6;
+  }
+  label.plan .info { flex: 1; min-width: 0; }
+  label.plan .pname {
+    font-family: Georgia, "Times New Roman", Times, serif; font-size: 23px; line-height: 1.2;
+  }
+  label.plan .tag {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 12.5px; font-weight: 700; color: #14532d; margin-left: 10px;
+    border-bottom: 2px solid #14532d; padding-bottom: 1px; white-space: nowrap;
+  }
+  label.plan .pdesc { display: block; font-size: 14.5px; color: #454138; margin-top: 3px; line-height: 1.5; }
+  label.plan .price {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 26px; font-weight: 700; white-space: nowrap; line-height: 1.2;
+  }
+  .plans input:checked + label.plan { background: #efe7d3; border-color: #171512; }
+  .plans input:checked + label.plan .dot::after {
+    content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #14532d;
+  }
+
+  /* ---------- Receipt / total ---------- */
+  .receipt { margin-top: 34px; border-top: 2px solid #171512; padding-top: 16px; }
+  .receipt .summary { font-size: 15px; color: #454138; margin: 0 0 14px; }
+  .receipt .summary b { color: #171512; }
+  .receipt .line { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; }
+  .receipt .line .what { font-size: 16px; }
+  .receipt .line .leader { flex: 1; border-bottom: 2px dotted #b9b09a; transform: translateY(-4px); min-width: 18px; }
+  .receipt .line .amt {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .receipt .line.advance .what { font-weight: 700; }
+  .receipt .line.advance .amt { color: #14532d; font-size: 30px; }
+  .receipt .fine { font-size: 13.5px; color: #57503f; margin: 8px 0 0; }
+
+  /* ---------- WhatsApp action ---------- */
+  a.btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-top: 24px; background: #14532d; color: #ffffff; text-decoration: none;
+    font-size: 19px; font-weight: 700; border-radius: 4px; padding: 18px 16px;
+    border: 1px solid #0d3a1f;
+  }
+  a.btn-wa:active { background: #0d3a1f; }
+  a.btn-wa svg { flex: none; }
+  .wa-note { margin: 16px 0 0; color: #33302a; font-size: 15.5px; line-height: 1.65; }
+  .wa-note b { color: #171512; }
+
+  .copy-row { margin-top: 22px; padding-top: 18px; border-top: 1px solid #d8d0bd; }
+  .copy-row p { margin: 0 0 10px; font-size: 14.5px; color: #454138; }
+  button.copy {
+    background: #fffdf6; border: 1px solid #171512; color: #171512; border-radius: 3px;
+    font-size: 15px; font-weight: 700; padding: 12px 20px; cursor: pointer; font-family: inherit;
+  }
+  button.copy:active { background: #efe7d3; }
+  .copy-msg { display: none; color: #14532d; font-size: 15px; font-weight: 700; margin-top: 12px; }
+  .copy-msg.show { display: block; }
+
+  footer {
+    margin-top: 48px; border-top: 3px double #171512; padding-top: 18px;
+    color: #454138; font-size: 14.5px; line-height: 1.7;
+  }
+  footer .fname { font-family: Georgia, "Times New Roman", Times, serif; font-size: 19px; color: #171512; }
+  footer a { color: #14532d; font-weight: 700; }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 18px; }
+    .masthead .inner { padding: 38px 0 28px; }
+    .steps li { padding: 20px 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+.masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.sattar-logo{width:110px;height:auto;border-radius:12px;flex:0 0 auto}@media(max-width:480px){.sattar-logo{width:84px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="topline">
+    <span>Reel editing &middot; Order page</span>
+    <span>WhatsApp: <a href="https://api.whatsapp.com/send?phone=919153434811" target="_top" rel="noopener">91534 34811</a></span>
+  </div>
+
+  <header class="masthead">
+    <div class="inner">
+      <div class="masthead"><h1>Sattar<br /><em>Video Editor</em></h1><img class="sattar-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFoAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6pooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiig8UAVdT1Sy0XT59R1G6htLO2QyTTysFSNR3Jr5r8d/tY6hfzS2fw/0+KK0QlTq+opw/vHH6e7Z+grjP2gfi1L8RfEs+h6fcOPC+lTGMqhwL+4Xq59VB4H59+PLXlZ8Doo4CjgAe1AHUar8RvGuuOX1Px3r8rEnKWsxgjH0VcCqtj428WaY++x8ceJ7c/7V48i/kTisDdS5p2Fc9I0v9oH4p6UAF8VWmooP4L6zTJ/FQD+tddpv7W3jW22jUvCui6gB1a0uHhJ/Bt1eEhhSg4osFz6g039sTQ2KrrPhHXrDPV4Nk6j9VNdXpH7UPwt1UhX16TT5D/Be2skePxAI/WvjZZpF+67D8acZ2cYkCSD0ZQaQXPvvSPiR4M1/A0vxTot2x4Cx3ibvyzmuiSRJVDoyup6FTkGvzcktbGbO+xhye6jaf0q3p17d6OwfStY1nTGXobW8ZAPyNAz9GaK+E9L+M/xL0dh9l8d3k6j+C/hSYfmwJrsNL/ao+I9lgXth4d1ZR1IV4XP5HH6UAfXlFfPGgfthaU8iR+KfC2o6Sp4a5tXFzEvuRgED6Zr3Dwv4v0Hxppq6n4e1S21G1PBeFslT6MOqn2IFAGvRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXB/HTxZL4L+Fev6rbuY7owfZoGHVZJCEBHuNxP4V3lfP/AO2Xqxt/Aui6SrYN/qasw9UjQk/qy0AfKkCCGGOIdFHPue5qTNMzS5piHZozxTd2K1J/C3iG1tkup9B1WK3kXcsr2kgRh6g4xigDNBpwemE7WKtww6g9aM0AP3UobNR5ozQBJupc8VGDS7qAH5pc1FmjNAE6zOn3WP07Vp+FfE2seC9bj1vwxeNYX6ffiB/c3S90dehz/n1rFzShsdDQB94/Cb4n6b8VPC6atZr9nu4W8m9s2OWt5ccj3U9Qf6g12tfDPwL8dP4G+J2mzvL5enayy6ffJn5dzH93IfcNjn0J9a+5qQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvk39srVTceLvDGkBsrbWc10y57u+0f+gV9ZV8N/tL6uurfGvVkU5XT7aC0Hsdu8/q5oA82DUFqZmjNMR7d+yn4bste8d317f2kVymmWfmRCVAypKzgK2DxkANivsCvnX9jjTlTRPEmpkqXmuorcc8gIhb/ANn/AEr3rX7PUb/SLm30nUjpd+6/ubryVlEbA55RuCD0PsaQyPUvC+g6yCupaLpt6D18+2R/5iuP1X9n74a6sG3+GYLZz/FaSPDj8FOP0rynxN8dPi18LdV/s7xbomj3qMT5N0kTpHcqO6Opxn2IyO4q1pX7ZVg5VdW8JXUPq9pdLIPyYL/OgDc1P9kbwhdZOn6vrNgx6BnSZR+ag/rXIar+x9q8WTpXimxuB2W6t2iP5qW/lXoul/tT/DbUMC4vNR05j2ubRiB+Kbq7HSPiz4D13AsPFujyMeiPcLG35Ng0AfLWqfsy/EjTdxi02z1BV72t2pJ/B9przrXvD2r+F9QbTtb0640+8VQxinXBKnoR2I9xX6JwXMF1GJIJopkPRo2DA/iK8q/aV8N6Jqfwz1HWNRgX7bpaq9ncLw6Ozqu3PdTnkfj1oA+Mc0Zrf8K/D3xZ41cLoOg3t6hODOE2Qr9ZGwv6169ov7J2oRabPqPivX4LBIYXmaCxTzWAVSeXbA7dgfrTEeBZozTA4PIpd1AEN9I0Vu0qEq8ZV1I7EEYr9I9CvG1DRNPvH+/cW0UrfVkB/rX5t3UT3MawR8vM6xKPUkgV+k+kWf8AZ2k2VlnP2eCOH/vlQP6UgRbooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABX50+PtVGvfEPxRqinKXGpzlD6qGIH6AV+g3iLUV0fw/qepMcC0tJZyf91Cf6V+atq7SRGRyS8jF2J7kmgCxmgmm5ozTEdD4J8fa/8ADzWF1TQb1oJOBLC3zRTr/dde4/UdiK+yPhN8cdA+KNstqGXTtcRMzafK/wB7HVoz/Gv6juO9fCpNSWtzcWNzFd2s8tvcQsHjliYq6MOhBHINAH6NeJPC+j+L9Im0jW7GG9s5hykg5U9mU9VYdiOa+P8A4wfs96x8PHm1bSvN1Tw8DkzYzLaj0lA6j/bHHrivUvgN+0Re+Lbu38L+JrWe41AjbDqNtCWWT2mVR8h/2+nrjrX0C6LIjI6hlYYZSMgj0NIZ+Z9bPhzwb4h8YXH2fQdGvdSbOCYYiUX/AHm+6PxNfakH7Pvw3g1yfWT4bgllmbeIJGZreM9ysf3Rn0OR6Yrv7W0t7CBLe0gitoEGFiiQIqj2A4oFY8M/Z4+CfiX4eavd634iltoTPam3isoZjIUJZSWbHy9FxwT1r2/UtLsNYtvsuo2dveW+5X8qdA6FlOQcHjg81X13xJovhi0N3req2enQAZ33MoTP0z1/CvG/F37W3hLSBJD4dsrvXZxkCUjyIM/7zDcfwX8aBnukcaQxrHGioijCqowAPYVwHxt8baV4Y+H+u28+p2sOo3VlJBbWxlHmyM428L175zXy94t/aQ+IXivzIk1NdGtH48jTV8s495Dl/wAiK8zluJrmZpp5ZJpXOWkkYszH3J5NOwrgDS5pm6lBoA6H4d6X/bvxI8KaYeVm1SFnH+yrBj+gNfohXw/+zHpY1T41abKU3Jp9pcXR9jt2A/m4r7gpDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA88/aD1gaJ8HPFFxu2tLafZl9zIwT+TGvgqIBIkUdgK+wP2x9VFp8MrPTg2H1DU4kxnqqKzH9QtfH4oEx2adGkksixxI0kjkKqqMliegAHU1HnFd38CdJOt/FzwzbgZWK7+0t9I1L/wA1FMDa8H/s3fEHxXslm01dEtWwfO1ElGx7RjLfmBXtvhD9krwjo4WbxDeXeu3A5MefIgB/3VO4/i34V7mc15l47/aI8EeBJZrSee71C/iJVra1gPDDsXbCj8CaQHe6J4e0jw3ZrZaNplnp1uv/ACztoggP1x1/GptT1bT9FtWu9Tvraxtl6y3EqxqPxJr5G8XftdeLtaEkPh2ys9Ct24En/HxPj/eYbR+C143rviTWvE12bvW9VvdRnJzvuZWfH0B4H4UWC5+i2g+ItI8U6euo6JqNtqFozFRNA4ZcjqD6H61T8baLq+v+HLqw0LXptC1BxmK7iRWwf7pyCQD6jBHavg34ffEnxD8NdYGo6Hd7VcgXFrLlobhfRl9fQjkV9o/Cv4zeHvinYf6FJ9j1WJc3GnTN+8T1ZT/GnuPxAoGfF/xF8NeLPDHiSW08Ym8lv2yy3NxK0q3C5+8jn7w/l3ArmhX6LeMvBGhePdHfSdfsUuoG5RukkLf3kbqp/wAnNfGvxc+BOu/DG5e8jD6loDtiO+ReYs9FlA+6ffofbpTEeaUuabnFFADs0ZxTc0ueRQB9CfsY6UZ/FPijVyvFvaw2qt7uxY/+gCvrGvn79jLSjb+AtY1Rhg32psqn1WNFA/Vmr6BpDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoo6UZoA+Wv22b2TzvB9j/AMsybqY/UeWB/WvmnNfUX7bWkSPo/hfW1UlLa5mtnb03qrL/AOgGvltSGUMOhpoTHZr079nLxNo3hX4pWN5rcot4ZoZLWKdjhIpXwFLHsDyM9s+leYUdeKAP05ByARyD0NQ3dja3sZjurWC4Q9VljDj8jX526P8AEXxj4fVU0rxRrFoicKkd0+wD02k4/Su00n9p74n6XgSazb6gg/hvLVGz+KhT+tIZ9Zar8Gvh7re43vhDSCzdXigELfmmDXGar+yd8OL/AHNaxarprHp9nuywH4OGrzTSP2zddh2jV/C2nXQ7tazvCT+Dbq7TSf2xvB11ganomtWBPUoqTKPyIP6UAYWrfsYRHc2j+MJF9EvLQN/48rD+Vcwn7LPxM8Napbahomp6XJPBIrx3FrdNFJHz1G5R27Zr3fSP2i/hhrGAnieG0c/w3kTw/qwx+tdrpfizw9rag6Xrul32f+fe6Rz+QNAjTjVkjVWYuwABY9z60y4tobyCS3uIY5oZVKSRyKGV1PUEHgiuM+J3xU8NfDvR7k6lqkKajJA/2azjO+aRyDtO0dBnHJwK+dPgz+0zqXhQwaJ4wkm1LR+Eju+WntB793T26jtnpQM3/jJ+y89kLjX/AAHC80PLzaQDl09TCT1H+wefTPSvm91aN2jdWR1JDKwwQe4Ir9KdK1aw1vT4NS027gvLO4UPFPCwZXX2Nfnb441Ua34017UwRi71CeVcehkOP0xTQjGpGbYjN6AmkzUdySYWVRkthQPrQB94fs16ONH+DHhxNuHuYnum9/MkZh+mK9OrH8G6UND8I6LpYUL9jsYICB6qgB/lWxSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHJfE/Vb3SvDKfYbmSzkvL22snuo/vwJLKqMy+jYJAPYkGucm8Iz6ZEbvwzq2pWWqRjcjXF7LcQ3BH8EySMQQemRgjOQa6j4oaadV+H+vQJkSpaPcREdRJF+8Q/99IKzNF1RNS0i0vcgedCkhyemVB/rXnY2pKEotM78JTU4O6KXizRbf45fCK5sxF9lu7uImOOQ5NreRMQVJ9nUqT6E18Ey2t1pN9caZfwvb3VtI0UsTjBR1OCD+NfoL8KpVmt/ErRYMH9u3Hl46fcjLf8AjxavP/2g/wBnNPiCz+JvDAit/EKpiaBjtS+UDjntIOgJ4PQ+td1OXNFSOKpHlk4nx5RRqVjqXh7UJdM1exuLK8gbbJDcIVdT9D/Oo1uEPfFaEElFIHU9GBpQc0AGKKKSgAoX5WDL8rDuODRRQA53eVy8js7HqzEkn8TSGiigDsvh/wDFrxT8NjdR6LeK1pdIyy2lwC8W4jG8DI2sPUde+a43JPU5PrRRQAVreENLfXfGPh/SlUt9s1G3iIx2LjP6Vk17B+yn4Ql8T/FGPWXiJsNBiadnxwZmBVF+vLN/wGgD7cHAooopDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiisrxZqP8AZHhfV9REnlm1sppg2cYKoSP1FAHH+OfG8msaLreg+FNLvNYvZIZrJrqPbHawSMpUgyuQGK55C7sEYOK5Oyh8a2WmwWcXhK3McMSRDOqx7iFAH93Hb1rr/B9ium+E9GtBHs8qyhDKeu4oCxPuSST7mobjxja2jss2l64NpIJXTpXH4FVIIrxMRV9q7SWx7WGi6K916syPh74nm8B6dfWni3Rb3SIJ9RmukvQUnt41lIOJHQkpg5GSAMY5r0vxB4jsPDfh2+8QXso+w2du1y7oQdygZ+X1z2+ted3vxE8NSQvaXM8kBuAYvLvbaSAPu42neoHNZ+laRceJ/wBnnXtBjk8zyY7+ztHZuGSKV/KGT2G0L9BXbhK7n7jWxx4ug4/vO7Pmj4rfE7U/ipqy3esRwQ20BYWtpEoH2dT2Z8bnb1ycZ6CvPzp0LnEUxB9M5qcQTX48xQYo25MjAn8h3qYaRwCl27e+BXecBSbSLlRlWDD3FQSQ3MH3oz9Qa0mjvrLlT5qD04qSHU4pvlmAVvQigDNhhv5YPtEdrcyQg4MixllB9M1F9rwcHGffiut0LVL/AMOXv2/RL1rZ2++n3opR6Mvf+deueFPF3hHxuosde0zTbPVcfcuY0aOb3RyP/HTz9a5q9adL3uW68jsw2Hp1vd57S8/8z55W6U9qeJ0PfFfT198D/Ceo5caHCme9tI8f6A4r5z8baFbaD4u1PTLFw1tby7YtknmEDHQnuanD4yFZ2imVisBPDpSk015FASKejClzmq/2C5C7m+Udt1MaCeNC3GB6Gus4S3SM6ryTivQ7T9mv4r3qRPH4cAjlUOrtewgYIyD97Ndv4T/Yx8UahMknijWrHS7fgtFakzzEemeFH1yaLhY8Q8PaBq/jXW7bQtBs5Lu9uW2qi9AO7MeyjuTX398IvhlYfCrwdb6JbMs105869uQMGeYjk/7o6Aeg+tWPh58LPC3wx042fh7TxHJIAJ7uU755z/tN6ewwPasz43eP/wDhA/BNxLayhNV1DNpZDurEfNJ9EXLfXA70tw2PJ/ix8a72/wDEt/pWjaxc6do2mN5DS2R2y31wDhlDj5goOVAUjJBJOK4G0+LfjzSpi1lrfiZIM5RbmWG7wPQiQE/rXLWFuHmQhSIrXKjJyWlP3iT3IHH1LVp10qCsYubO/wBL/af8YWJC350u8A6i6sJYGP8AwKMlR+VetfCn476b8SNSk0ae1isNUSIzRpFcCaOdB97acAhhkZUjpyM818y16x+zR4KOqeKL3xtNGUttPV7C0OMedKw/eN7hRhfqx9KicElccJtux9K0UUVibBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVxfxjyPh1qx58oeSZwO8ImTzPw27vwrtK8F/aw+JB8OeGIfCllIVvNYUvcMvWO1U4I/4G2F+galJXViouzTPT1KkZXG08jHpWbL4q0K3cpNrFjEynBDzBSPzpfDuoQ6roGnX9u2Yri2jkX6FQaW61nRIGMd1qOnRMOqyzICPwJr55nuaFLUNf8N6vZT2Lalpl+syFGgEySbwR0xmvmLXvifqk3g6HwDpxFnodjLOkrwv89+hlZlViOiAEZHVj14r2/wCJ2reBLjwjqjTz6JcTJbuYzE0bSq+Pl2kcg5x0r5EguJIz50rlkdyHAHAJ6ED06V6GAjq2ceOaUIo0mOf8PSmH5WDdjwf8aVWDDKnIoYblI9a9M8wXFVriwhuPvIAfUVOkm6NWPcCnd6AMxra6scyQyb0Xko3ORXafFXwrZeDtU0uBHeew1XS7fUYmcDK7wcjj0I/WuclXdG49Qa9H+Lw+3eHPhpfyAM0vhtIjkf3GH/xVIDy03uqQxC2g1G9e3cYQLcOEx6MM4rT8E+FJPE+tjSNNe3a/aGSYtKSFARckDAJz6CqcscKwsGUKg6gV2PwEZtH+MPhmZgFW5ne2dfQPGygfmRRZLYd29zzy41C5mQ4iCL6Hk06306RyryM4YEMCT0P0rW1XT2s/EmpWTD93YXk0IGOrK7L+gFNlby42fsoyaYj6t+AHx0uPFsi+FfFM0R1dU3Wd4FCC9VRyrAcCQDnjgjnsa91r84tOv7ixvY72yuGgubeVJYJkPMci8qw+hr7t+FHj+H4j+DLPWgqRXgzBewKf9VOv3h9Dww9mFIZ2BIAJJwB618W/GXx03xA8b3F7Zyl7GzJ0/TF/hbB+eX6Egt/uovrXvP7RfxBbwn4SXRdPmK6trm6BCp+aGD/lrJ7HBCj3b2r5WsfIhQ30jBLeMeTB7jOCw+pAA9lHrWlNdWZzfRGnbQJbQJBHnagxk9T7n3NRPfW0b7WlAw20sQdob0LdAfaodTv5tPdYZrW5s5JVyn2mFoiw9VDAZr2r4F+IPDuqeCYPDEqW322AOLu2nQHz9zElyD94HPWs8TivZQU4q6NsPhfbScZOzPKLHTL7XNSstF0tN9/qMwt4O4Qnq5/2VXLH6V9oeE/DNj4O8OWGg6am22sohGpPVz/E592JJPua8m8G/DzS/AXxestQsRJ9h1SyuLa2t2bcLOYbZGCk87WRWx6Yx0Ne4Uo11VXNEl0XSfKwooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXxD+0/ezah8V9cSUnbZxWsEYPZBGHOPxdjX29XyX+1r4Pl0vxdaeKkiZrHVoFtp3A4SeMEKD/ALyYx/umgDe/Z6+JOnXXhOHwze3ATUNOykaseZYs5Uj1wDg/SvRdX8WeENLk2ale6bDKw3bJVXeffB5r4XUyW8qtGzjYcq6Ehl+hHNaL+LNckUh9f1NgRt5uWzj0znOK8+pgW5Xi9D0aWNgo2mnc9g+PPxG8J63pcWj+HYYJL7zlZ7iO38vylGcndgdc4/OvFB82nXDYwDkr+GP8KgVXuHwNx3n5nbqf61oThIoPKXoBgj2rro0VSjZHHXrOrK423uQ8azYxnhx7+tWJpVjQknnt71m2rj7Mc/xKtNuJ9iEs2TjArYxLVrNvit0PXPP0FXqztPX51P8AdXitGgAPIP0r0j4olV+HHwslYhcaPMDn0DR15pLKkcbM5wAK9A+JNwbzwd8MYJbV4lttEaRCzAh8uoBx9UJ59qTBHn0MbSss8gKgcxxnt/tH39K3/AmoCz+JHhXYMsmq2rMeygyAf1rAuboxERxjfM/Qenufar3hcR6f4g0i4mc4i1G2mlkAycCVSTgdeO1AG58T7QWXxJ8UwKMBdUuGA/3nLf1rlp1L28ygZzG38q7L4v3ENz8UvFEsO7Y18331KnO1QeDz1zXIqecevFMClpbb7Xf/AHmJr1f4EfFGL4b+LCNUn8rQ9TUQ3jEEiFx/q5sD05U+xz2ryDSy3lKucKBz+FT+ZHdXkUDSgxu2HAGFIHOM09xHe/FLx9P4+8V3utkukVw32awjPWK1XofYnJY+7j0o8I6N4mnn03xRaeHLnVNI0y5VmjhC/Oq9QiE5bHqB1Fca0v22cyxKzbyI4lA5K5wMD1J5/GvcfAHxA1b4XaTb6H4z8P3lrpcRPk6jCokWIMSdsm3PQk8jn2rHG1HCmox6/kdGBpKc3OXT8z1HRfE3g/4mafJag2l92nsLyMCWI+jI3IPvXHv8EbPw141svEOiC4m09SyNZFyWtXbgSKerIOhU8jOea6vUPCfhP4j2tvrlhPGl3jfa6xpzhJoz2+YfeHqrZrc06e90PQHm8S31tK9mjNNdxoUV0X+Mr2OOoGeeleFzNJxi9H0PaSXMpNaol8K2v9seNprokta6BB9mjz/FczKGc/8AAYwo/wC2hr0SuT+G2nXNrodzf3lu9rPq95LqBgcYeJHwEVvRtirkdiSK6yvbw9PkpqJ4tefPUcgooorYxCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArn/Hvg6x8feEtS8O34Xy7yIqkhGTDIOUce4bBroKKAPzX1zQtQ8NaxeaNqkJhvrGUwzof7w6EeoIwQe4NUCK+5PjN8CNK+KcIv7aVNN8QQJsivNuUmUdElA6j0I5Hv0r5H8Y/Czxj4DuHj17QrqOBThbyBTLbuPUOvT6Ng07iOVSRoyduM+tD5dCMnJ7062gmvZ1gs7ee6mbgRwRs7H8ACa9d8BfsyeLfE6jUPEePC+jqpkkkusfaGQDJxH/Dx3fGPQ0AeVaRot9rM7W2nw+YYk8yaRjtit4x1eRzwij1NZrW5ju5VklinaKRo98R3I2DjKnuD1Br1b4leOPDUXhkeA/h3pxstDScSXuozH99qrL90t3KZ+bnrgYAFeYWmlXDKSHjAY5Hyk0XAnsmCuQTjPAqzJcpGwQfO56IvU1G9h/ZWrx2eseckUci/a1iXbJEvUjnOG9uo9Kt6reTXV35MsFtZNbqBbQwKBH5R5ADdWDddxJJJ5ouAyO33OJpSGcdAPup9PU+9Xtd8WaprFtpenXMsU/9lWos7VUjC+XECSNxHU89axzc3LloYUeJgSjs4xtI6jHrUsFv9nXau0knLMc5JpAEFuIcsTvkblmPU1Zgle3minQKXidZFDdCVIOD+VR5cfwr+dG5/wC6PzpgavifXpvFXiPUteuYY4JtQuGnaKMkqhPYE8msxDh1PuKZuc8bR+f/ANakSQksDgMuD9RQBjq2LiW3IIRZHLkf3c9Kv21us0O91A34KqONgHQCqU5DXtyRxvw2Pw/xrSSVViGMDigCjYZivbVzdzW8X2hQ8qkZjG/7w9x1r6y0HXbjT08jxNapfWjDyhqVvHuRucZli5K5/vDK/Svkg4UkP9wkn867vwj8YPEXhO0WyKQapZoPkjuGKvGPQOOo+orhx2HnVScdbHpZfiadHmjPS/U+qvD3grQdDvn1TQFayS5GZYLZ8W8p/vbOgPuMVYs/L8feIZNKtnSTR9GuEfUpAc+dcLh0tx7A7Wc/Re5r5e174+eJ9WtGs9Pig0aOQEO9u5eYj0DHAX6gZr6T/Zb0KTR/hJY3U8ZSfVLia+ctyzBm2qSe+VUH8ayw2Eknz1SsVioNctJ3PXBRRRXpHmBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABQQGBBAIPUGiigCKG0t7di0MEURPUogGfyrx/9qPxuPDXw/bRbaQi+1xvs+FOCtuMGVvoRhf8Agdey18p/tl3dpNrugWUKEahBaSzSSq5/1bOAiY6feVjn2oA+fYoxNLmRgF6mtnTL+HTLpr8uF+wRG5jAwd0gOIx/30QfoDWDEt0BhbhxjuQD/Sul1tI7DwVYaeoZ7rUZlubicspSVFQMAoHI27wp993vQIxpJ3mtmuruRpp5maaZ3OWdmOSSfXJpmm6/c2kJMEMBkjBS2uJI90sCk8hM8DnocEjJxiqV7K4hPzEKBwppLElNjSD7owi+nuaYGnBE0aKrMWYcsxOSWPJNSYqNbmPHOQad5yH7uT9BQA6gUAk9sUcUALxVa4zE6TD7o+VvoTwfz/nVg+3NQ3DoEO/kY5HqKAM29QR3quMbZBj6GnA8YNafhGKG68VaFBdW0d7A+pW8bwSDKyqZQpUj3Br6T8a/sd2V3cPdeDdbOnKxz9ivlMsS+yuPmA9iDQB8tHBGD3pnlIAeqj64Fe62/wCx948knVJ9V8PQxZ5kWWVyPouwZ/OvV/h9+yr4V8K3EWoa9cSeIr6MhkSaMR2yN6+Xk7v+BEj2ouB4h8G/2e9b8e3tvqWq2s2m+HMh5J5QVku1/uxA84P9/pjpk19rWdnb6faQ2dpCkNvAixRRoMKigYAHsAKlVQihVAAAwAB0FLSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV8RftNS3kPxh1b+0I2RJIbc2hPRoRGOR/wPf+NfbtcX8S/hH4Y+KlnDDrkEqXNtn7PeW7BJos9Rkggr7EEUAfA/2iPbkMDxwKqQrGkrsCMcLkdz1Jr6D8S/sZa5buz+HfEVjfRdRFextBJ9Ny7gfyFeT6x8IvGHh/WbrR7nT7Y3FmEMrR3Csihl3Dn6e1JyUVdgotuyOOvX8xlVBnJzg+gpVnkXAaInHpg100/wALvFVvdtGlrBeOFy3kTD5B6HdjB9qqP4R1+zc/atB1MY7rAXH/AI7mkqsHsynSmt0ZSXyL96Nv++Kk/tZFGACP+AmrElv9nys1pcQn/ppA64/MU0zWgIBaMfUYq7oizKb6tn+Jh+GKYL5W5LfmavfaLIn/AFkH5ilE9p0Dxc+hFAFIXoH3WP4A0yW5MinajsfXFakSfaDiCCab/rnCzfyFXIvCev3oAt9C1AhuA0kPlj82xScordjUW9kejfsqeBbbxd49fVr9gIfD6x3ccBGTLKxYIT6BSpP1xX2tXzt+yV8PdV8OQ614h1J4YheEWKWqnc6GJiWZj06ngDNfRNCdwtYKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCG9vbbTrSa8vJkgt4UMkkjnCoo6k185T38PiDWtTurh/KbUL95V87MREIIWPOcfwop/GvSvjXrSWmn6VpM0iw29/cl5nc7VZYgGEefUttOPRTWNpdtamyDgJJ5gy7HBBPp6YrzMdV15DvwkLLnF0zR7CxhH2aGIjruAByfWrT6fbTks8ERJ77RmsPUkgi1jT7HTo0t55ZBLNJGMERLyRx/ewRz2BrpMeleedlzOk0Owc8w4+jGq0vhTTJvvRE/UA/zFbWBXK+L9fTSrK5njmc+Qhd/n+UY7cDrRrsgIP+EQ0YatctIIY4obeMHKJ1JYnt6AfnU+n+F9JtojNMI4jIxfaQqkAnjPHXGK8+0jUdb1O63am01rHMfMCWkasMccMxy3p2r0vw9b6WyK0beZdAc+adzfUZpyutBKz1LsOiadtDRwbh2JJ5qyNOtQhjFtFhhg/LzVoDH1rC8Y3ElrpsM6AssdwjSJnh0wdwP4fqBUhc674TukH/CR6f54eWDUhIVLZYK8MZBP5Efga76vJPDP2bSPGOi3VmkUMd8s1hMseAGyvmISO/KNj/er1uvcws+amjy68eWbCiiiugxCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDyHxxMvifx41k/z2ejxCIr2MsgDOfwXyx+JrEi8GaXLeXEluktoiERp9nkKZbqx4x6gfgajvtXXw94116xuxi4N7JOQT99JPnQg/7pA/CtCLVLZNGRY7gC4lTj1Dt1P4ZJ/CvCxE26juetRSUFYj8P6ckF/cTB5Z8DiWZy7nPCjJ/wBlc/8AA66IcjmqGkQiKyVsY80+YB6LgBR/3yBV3OKwNBs4BQ7mKqBlsHHFcrpfhOL4ia1daTMhXTYIGnuNpIy7AiFMj3y5/wBwetaniTWYLKwmBkA2qWkI/hUDJruvhf4ek0HwtFLdx7L/AFFvtlyD1QsBtT/gKBV+oNdeEpc87vZGGIqcsbLdnhugxstlbNICJVHlv6hh8p/UV3OhxwT2al4kLo5G7HP51zepWv8AZ2va7Z7cC31GcqPRWbzB+j10PhqVTHNFn5gQw9xiueorSaN4axTN0c1m+IIllsNrLuAkTIx2LAH9DWhnNVNW4024Y8BV3H8Dn+lQBj+G9Et9L8W+Fbxrq8uIXnMSwzzM6REwPsIBOMgjAPvXudeI2F0LzVvDFnaMHm/tGNzj+FE3M3/joP517dXsYFv2ep52K+MKKKK7DmCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACs3xHr9n4Y0a51W+LeTAo+VBlpGJwqKO5JIA+taVcz8StITWvBWpwtOsDQR/a45W6I8REgJ9vlwfY0pXtoNb6nj32DVPEup32p31rbh76c3EiFtyRDaFSPJHJVQMn1z61sWXhHToSrzwiR1OdoYhB+HQ/jXKweLry2s45drWiSgOBcSxxgEgZHJq1beIfEd2POs5ILtByViRJOPqrZr5+XNJ3Z7KSSsjtbm+jtP9YHx22qcfnWPe61NNlIQYo/X+I/4U/SfFVvfH7NfRNZXYHMcylQ3uM1LfSaSUcs8SnpmPrn8KgpGV4f03/hKfFem6Pt32wc3d2T0MUZB2/8CcoPpmvf+1ePfCGIzeM9TuIFZoILFYJJMfKsjSbgv12gkjtx617DXtYOHLTT7nl4qV6jPBPGrI3jzxIIiCvmwgn0fyEz/Sq2li5cxvbLIZFUHKj271U12G60zxBrVlqEbpfSXc1z83/LaN3JV0PcbcD2IxWvo+uW9nbxxeTiPqZFOc/hXlYi/tHc9Gj/AA0dBbSztFm4hEbDrhs5qhqd9dSxtBBaShGBVmZOo+lVbzxlYwZS2juL6c9IreMsc+57VjXXjm/tpR9qtrW0B6RSSKG/Hcw/lWSTKubXw0jtNC+Ica3FsIBe2LW1qzZwJQ28qM/dyo4x12kV7hXhngK4k8ceNrIPJEkGkr/aDeWQfMbJRVBBI6kk89gO9e517WDv7NXPMxNvaaBRRRXUc4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVleIzZ3OlXmm3TSN9stpIvKhG6V1ZSDtH49elap4ryrXvEOnXGo6lp8z3EvlzEzmOQJHKpIMYZl/eYUcbFHOc980pOy1HFXZQ8AaLJpFnFZXHhvS73X5mkee4up4n2ID8oO3eyALsG0DGc/Wtlrfwrr9s/9t+HbOx5KpfWq7F3A4yk6hSDn1x9Kq2WmWlzEhuGzBECYzYN9mEOf+mKEseOpOT60tnaTmSOLTbuFrlFzG0TrKNQtBxskUgbmQkZyASvvzXNZbGz7nDDxxpenhtI8Rx3sMYlkjtby/tisd3ErELIHxtztwSR9ay7gQ6/Pbafo2pO013MkFuYJg2Sx5J68BcknsBXsc2h2PiGyu9C1iJ0tY4YZogrYexdwTtD9mUrwf7pAPHXn/hX4O0vwl4xngsibmaWymmluZYkEjsZlxyoA4DHp2IrnWEi53Rv9YahqenaDoOneGtNj03S7VLa2jyQq8lierMTyzHuTzWhRRXpHCeWfHnTov7O0bW54t8On3TJKyqSyLKu0HA5PzBRx615LY+IfCgdQ14LiPeTsgDysw9AAD3r3f4mDz28P2q5ZzftPszjKpDJn9WXFcloHwx0Z7toBfalBpzs8hsUn2R5Y5KjA3gEknG6uDE0FOV0duHrckbPY4638VN4iENhomh65aaSt0kWoalFbmJIIs/MAx5DHgZHIyTXpgutJ0Gwi/4Rbw9Yx278G7mjGJABlmXJ3zEDJJGfrW1rFnaaVY2FjDDFZaT5ghlVRsjVArFVOPuhmwpPv71yk9pM8lxLdXEM19fCOOfbLmOys9wDDKkhVZjt4/hX61dOnGmrIynNzd2aGkSx6B4rv9WuodERrm2ht5Hsm8rzW3MysdwC5IbGC2eK9AsdQg1CMvCWBU4ZHGGU+4/r0PavM/7ItpnePQQNNuV4EiWcxeYccshJUoe2/Oe1b/g2WbSJ5LbU7RbINsgtTGEWIjLELtBJUlmJGcA5AAB4rohLoZSXU7aiiitCAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiikY7VJ9OaAMPXdUuZ5X0TSFWS/kjzLK/wDq7SNsje3qxwdq98Z4ArJ0bwD/AGJGYbHVL61hLb2SKUZkfABd3KlmJxn6mo/B+p3EdjJql3aTXB1aX7YZrddxQMAFjKfewqgAEZz14zXQr4l0k8PexwnuJ1aIj8GArKTuUtDNvdG1JIt0d/JdoCN0N3Ck6sM89ArZx71Xm8N/b9HVI1gFxC/nQOiFRkZ2x5PzbcEjn19q228SaKoydVsvwmU/1rPuNfeV2XSrSe4Mg/1rIY4lPruYc/8AAQelQ7DTZn20tr4f8Nm3lWCCZw7S4bpknlj3bGBnuRWT4PvkbxtbBUkMcthOiyYwrNvjY4zyRgdelUbz7Hb6iZL2eS9vJGzDCkZd89/LjAJA/wBrr6kdK6LwroWoz64mtX9m1hBBC8UEMrAyyFyuWYDIUALgDJPJzinBO9y5WsdvRRRW5iefeOb2ZvF1hbxQCVbKyeZ1DYYmVwoxnjjyz1I61Xs9ZS0ulnaOe3x1M8LBc/733envXR+JfCt3qWoR6rpd1DDeLD5EkdwhaOZAxYDI5Ugk8jPXpWFJa+IrAE3Ph+WTHWSwuEl/RtjfpWU4tu5rGStY6ey1qy1WBlLxEMMEFgyH8f6Gq3hfw7Ho1iTiATSc74U2gqBxx3z1/E1yMmoaNNcrb6jG9nK/BF3C9tKfox2k/gTXW2dpqloitY6ktxbkfLHcoHGPZ1wf0NQD8hZdBmu7mRZLuc28kxlliD7UbI5UlcMw6YBOB71PJ4P0WaExPp9uARjdHEqMPcMBkHvnOaWG91aBdsumQyHklornr+DKKl/tHUW4TSsH/buVA/QGgkpyXN/4WMJurl9Q0lnWJppcefa7iApYjh0yQCeGGcnPOOkrltegvtR0i7h1J4bazeNlljtyS7LjkeY2Nv1C59xWr4Wubi88NaVc3bFriW0ieRj1LFASa2i7ktGpRRRVCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoIBGD0oooA5SDT9b8MRC0sLODVtMjJ8mLzRFcQrnO35vlcDoDlTj1607/AISsRDbd+HvEFse+LQyr+cbMK6mipcUx3OV/4S7TicRabr0j/wB1NNnB/VQKjmvNe1hDFpWhyaeG4N3qbKuweojUlmPsSv1rrqKXIg5mZHh3wzaeHoH8sm4vJvmubyQDzJ298dFHZRwBWvRRViCiiigAooooAjubWC8haC5hinicYaORQyn6g1gnwPY2uTo93qGj5OdlnN+6z/1zcMg/ACuiooA57+yPE0K4h8Q2s+On2rTwT+JR1/lSf2Z4skJD65pcS+sWnMW/8elIroqKXKh3Oc/4Qxb0qda1bUNVQHJt5CsUDfWOMDcPZiRXRqoUBQAAOABRRTsIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k=" alt="Sattar logo"></div>
+      <p class="deck">Aapki reel, saaf cut aur sahi beat ke saath. Neeche order bharo, <b>WhatsApp par bhejo</b> — kaam shuru ho jayega.</p>
+
+      <div class="rates" aria-label="Rate list">
+        <div class="row"><span class="rname">Basic</span><span class="rdesc">chhoti reel</span><span class="leader"></span><span class="rprice">₹249</span></div>
+        <div class="row"><span class="rname">Standard</span><span class="rdesc">zyadatar logo ke liye</span><span class="leader"></span><span class="rprice">₹400</span></div>
+        <div class="row"><span class="rname">Premium</span><span class="rdesc">full pro look</span><span class="leader"></span><span class="rprice">₹549</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="howHead">
+    <div class="sec-head"><span class="no">No. 1</span><h2 id="howHead">Kaise hoga?</h2></div>
+    <ol class="steps">
+      <li>
+        <span class="n">01</span>
+        <div>
+          <h3>Order bharo</h3>
+          <p>Naam, number aur video ki type — bas ek minute lagega.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <div>
+          <h3>WhatsApp par bhejo</h3>
+          <p>Hara button dabao, WhatsApp khulega, wahan Send dabao. Apna video bhi wahi bhej do.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <div>
+          <h3>Reel taiyaar</h3>
+          <p>50% advance ke baad kaam shuru, baaki paisa reel milne par.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="formHead">
+    <div class="sec-head"><span class="no">No. 2</span><h2 id="formHead">Order form</h2></div>
+
+    <form id="orderForm" novalidate>
+      <div class="field">
+        <label for="custName"><span class="fno">01</span> Aapka naam</label>
+        <div class="pad">
+          <input type="text" id="custName" name="name" placeholder="Jaise: Imran Khan" autocomplete="name" />
+          <p class="error" id="nameError">Pehle apna naam likho.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="custPhone"><span class="fno">02</span> Aapka WhatsApp number</label>
+        <div class="pad">
+          <input type="tel" id="custPhone" name="phone" placeholder="Jaise: 98765 43210" autocomplete="tel" inputmode="tel" />
+          <p class="error" id="phoneError">Sahi WhatsApp number likho (kam se kam 10 ank).</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="custAddress"><span class="fno">03</span> Aapka address (sheher / ilaaka)</label>
+        <div class="pad">
+          <input type="text" id="custAddress" name="address" placeholder="Jaise: Patna, Bihar" autocomplete="address-level2" />
+          <p class="error" id="addressError">Apna sheher / ilaaka likho.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="typeLabel"><span class="fno">04</span> Video kis type ka hai?</span>
+        <div class="chips" role="radiogroup" aria-labelledby="typeLabel" id="typeGroup"></div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="planLabel"><span class="fno">05</span> Editing level chuno</span>
+        <div class="plans" role="radiogroup" aria-labelledby="planLabel" id="planGroup"></div>
+      </div>
+
+      <div class="field">
+        <label for="custNote"><span class="fno">06</span> Kuch khaas baat? <span class="optional">(chaaho to likho)</span></label>
+        <div class="pad">
+          <textarea id="custNote" name="note" placeholder="Jaise: gaana ye wala lagana hai, text bada rakhna, kal tak chahiye…"></textarea>
+        </div>
+      </div>
+
+      <div class="receipt" aria-live="polite">
+        <p class="summary" id="summaryLine">Aapka order: <b>Standard</b> &middot; Shop / Dukaan ka ad</p>
+        <div class="line"><span class="what">Total rate</span><span class="leader"></span><span class="amt" id="totalRate">₹400</span></div>
+        <div class="line advance"><span class="what">Advance (50%) — kaam shuru karne ke liye</span><span class="leader"></span><span class="amt" id="advanceRate">₹200</span></div>
+        <p class="fine">Baaki 50% reel taiyaar hone par. Advance ka tareeka WhatsApp par bata diya jayega.</p>
+      </div>
+
+      <a class="btn-wa" id="waBtn" href="https://api.whatsapp.com/send?phone=919153434811" target="_top" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5Z" fill="#ffffff"/>
+          <path d="M8.6 7.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.4 0 .7.7 1.2 1.9 2.4 3.3 3.1.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 .9c.4.2.5.4.4.7-.2 1-1 1.9-2 2-3.6.5-8.6-3.4-9.3-7.1-.2-1.1.2-2.1.8-2.9Z" fill="#14532d"/>
+        </svg>
+        WhatsApp par Order Bhejo
+      </a>
+      <p class="wa-note">Button dabate hi <b>WhatsApp khulega</b> — order ka message taiyaar milega, wahan bas <b>Send</b> dabana hai. Saath me <b>apna video bhi WhatsApp par bhej do</b>, taaki kaam turant shuru ho jaye.</p>
+
+      <div class="copy-row">
+        <p>Agar WhatsApp na khule, to order ka message copy karke khud bhej do:</p>
+        <button type="button" class="copy" id="copyBtn">Order message copy karo</button>
+        <p class="copy-msg" id="copyMsg">Message copy ho gaya! WhatsApp kholkar 91534 34811 par bhej do.</p>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <span class="fname">Sattar Video Editor</span><br />
+    Advance 50%, baaki kaam pura hone par.<br />
+    Seedha baat karni hai? <a href="https://api.whatsapp.com/send?phone=919153434811" target="_top" rel="noopener">WhatsApp par message karo — 91534 34811</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var SATTAR_PHONE = "919153434811";
+
+  var TYPES = [
+    "Shop / Dukaan ka ad",
+    "Birthday",
+    "Shaadi / Haldi",
+    "Gym / Fitness",
+    "Travel / Ghumna",
+    "Product video",
+    "Kuch aur"
+  ];
+
+  var PLANS = [
+    { id: "basic",    name: "Basic",    price: 249, desc: "Saaf cut, music aur simple text. Chhoti reel ke liye sahi." },
+    { id: "standard", name: "Standard", price: 400, desc: "Beat par cut, stylish text, colour aur effects.", tag: "Ye wala sahi rahega" },
+    { id: "premium",  name: "Premium",  price: 549, desc: "Transitions, sound design aur pura pro look." }
+  ];
+
+  var typeGroup = document.getElementById("typeGroup");
+  var planGroup = document.getElementById("planGroup");
+  var nameInput = document.getElementById("custName");
+  var phoneInput = document.getElementById("custPhone");
+  var addressInput = document.getElementById("custAddress");
+  var noteInput = document.getElementById("custNote");
+  var waBtn = document.getElementById("waBtn");
+  var totalEl = document.getElementById("totalRate");
+  var advanceEl = document.getElementById("advanceRate");
+  var summaryEl = document.getElementById("summaryLine");
+  var nameError = document.getElementById("nameError");
+  var phoneError = document.getElementById("phoneError");
+  var addressError = document.getElementById("addressError");
+
+  TYPES.forEach(function (t, i) {
+    var input = document.createElement("input");
+    input.type = "radio"; input.name = "vtype"; input.id = "type" + i; input.value = t;
+    if (i === 0) input.checked = true;
+    var label = document.createElement("label");
+    label.className = "chip"; label.htmlFor = "type" + i; label.textContent = t;
+    typeGroup.appendChild(input);
+    typeGroup.appendChild(label);
+  });
+
+  PLANS.forEach(function (p) {
+    var input = document.createElement("input");
+    input.type = "radio"; input.name = "plan"; input.id = "plan-" + p.id; input.value = p.id;
+    if (p.id === "standard") input.checked = true;
+
+    var label = document.createElement("label");
+    label.className = "plan"; label.htmlFor = "plan-" + p.id;
+
+    var dot = document.createElement("span"); dot.className = "dot";
+    var info = document.createElement("span"); info.className = "info";
+    var pname = document.createElement("span"); pname.className = "pname"; pname.textContent = p.name;
+    if (p.tag) {
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = p.tag;
+      pname.appendChild(tag);
+    }
+    var pdesc = document.createElement("span"); pdesc.className = "pdesc"; pdesc.textContent = p.desc;
+    info.appendChild(pname); info.appendChild(pdesc);
+
+    var price = document.createElement("span"); price.className = "price";
+    price.textContent = "₹" + p.price;
+
+    label.appendChild(dot); label.appendChild(info); label.appendChild(price);
+    planGroup.appendChild(input);
+    planGroup.appendChild(label);
+  });
+
+  function selectedPlan() {
+    var checked = planGroup.querySelector('input[name="plan"]:checked');
+    for (var i = 0; i < PLANS.length; i++) {
+      if (PLANS[i].id === (checked && checked.value)) return PLANS[i];
+    }
+    return PLANS[1];
+  }
+
+  function selectedType() {
+    var checked = typeGroup.querySelector('input[name="vtype"]:checked');
+    return checked ? checked.value : TYPES[0];
+  }
+
+  function advanceFor(price) { return Math.ceil(price / 2); }
+
+  function orderMessage() {
+    var plan = selectedPlan();
+    var lines = [
+      "Namaste Sattar bhai, mujhe reel edit karwani hai.",
+      "",
+      "Naam: " + nameInput.value.trim(),
+      "Mera WhatsApp number: " + phoneInput.value.trim(),
+      "Mera address: " + addressInput.value.trim(),
+      "Video type: " + selectedType(),
+      "Editing level: " + plan.name + " (₹" + plan.price + ")",
+      "Total rate: ₹" + plan.price,
+      "Advance (50%): ₹" + advanceFor(plan.price)
+    ];
+    var note = noteInput.value.trim();
+    if (note) lines.push("Note: " + note);
+    lines.push("", "Main apna video bhi yahin bhej raha/rahi hoon.");
+    return lines.join("\n");
+  }
+
+  function refresh() {
+    var plan = selectedPlan();
+    totalEl.textContent = "₹" + plan.price;
+    advanceEl.textContent = "₹" + advanceFor(plan.price);
+    summaryEl.innerHTML = "";
+    summaryEl.appendChild(document.createTextNode("Aapka order: "));
+    var b = document.createElement("b");
+    b.textContent = plan.name + " (₹" + plan.price + ")";
+    summaryEl.appendChild(b);
+    summaryEl.appendChild(document.createTextNode(" · " + selectedType()));
+    waBtn.href = "https://api.whatsapp.com/send?phone=" + SATTAR_PHONE +
+      "&text=" + encodeURIComponent(orderMessage());
+  }
+
+  function validate() {
+    var nameOk = nameInput.value.trim().length >= 2;
+    var digits = phoneInput.value.replace(/\D/g, "");
+    var phoneOk = digits.length >= 10 && digits.length <= 15;
+    var addressOk = addressInput.value.trim().length >= 3;
+
+    nameInput.classList.toggle("invalid", !nameOk);
+    nameError.classList.toggle("show", !nameOk);
+    phoneInput.classList.toggle("invalid", !phoneOk);
+    phoneError.classList.toggle("show", !phoneOk);
+    addressInput.classList.toggle("invalid", !addressOk);
+    addressError.classList.toggle("show", !addressOk);
+
+    if (!nameOk) { nameInput.focus(); nameInput.scrollIntoView({ block: "center", behavior: "smooth" }); return false; }
+    if (!phoneOk) { phoneInput.focus(); phoneInput.scrollIntoView({ block: "center", behavior: "smooth" }); return false; }
+    if (!addressOk) { addressInput.focus(); addressInput.scrollIntoView({ block: "center", behavior: "smooth" }); return false; }
+    return true;
+  }
+
+  waBtn.addEventListener("click", function (e) {
+    refresh();
+    if (!validate()) e.preventDefault();
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!validate()) return;
+    var msg = orderMessage();
+    var done = function () {
+      var el = document.getElementById("copyMsg");
+      el.classList.add("show");
+      setTimeout(function () { el.classList.remove("show"); }, 6000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done, function () { fallbackCopy(msg, done); });
+    } else {
+      fallbackCopy(msg, done);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) { /* chup raho */ }
+    document.body.removeChild(ta);
+  }
+
+  [nameInput, phoneInput, addressInput, noteInput].forEach(function (el) {
+    el.addEventListener("input", function () {
+      el.classList.remove("invalid");
+      if (el === nameInput) nameError.classList.remove("show");
+      if (el === phoneInput) phoneError.classList.remove("show");
+      if (el === addressInput) addressError.classList.remove("show");
+      refresh();
+    });
+  });
+  typeGroup.addEventListener("change", refresh);
+  planGroup.addEventListener("change", refresh);
+
+  refresh();
+})();
+</script>
+</body>
+</html>
