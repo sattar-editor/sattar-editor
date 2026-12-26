@@ -25,6 +25,187 @@
 
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; position: relative; z-index: 1; }
 
+  /* ---------- Masthead ---------- */
+  .topline {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 0 10px; font-size: 13px; color: #57503f;
+  }
+  .topline a { color: #171512; font-weight: 700; text-decoration: none; border-bottom: 1px solid #171512; }
+  .masthead { border-top: 3px solid #171512; padding-top: 4px; }
+  .masthead .inner { border-top: 1px solid #171512; padding: 26px 0 22px; }
+  .masthead h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400; line-height: .98; letter-spacing: -.5px;
+    font-size: clamp(46px, 13.5vw, 84px);
+  }
+  .masthead h1 em { font-style: italic; }
+  .masthead .deck {
+    margin: 18px 0 0; max-width: 520px;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: clamp(19px, 5vw, 23px); line-height: 1.45; color: #33302a;
+  }
+  .masthead .deck b { font-weight: 700; }
+
+  /* rate strip — like a printed price list */
+  .rates { border-top: 1px solid #171512; border-bottom: 3px double #171512; margin-top: 26px; }
+  .rates .row {
+    display: flex; align-items: baseline; gap: 10px; padding: 11px 2px;
+    border-bottom: 1px solid #d8d0bd;
+  }
+  .rates .row:last-child { border-bottom: none; }
+  .rates .rname { font-family: Georgia, "Times New Roman", Times, serif; font-size: 19px; }
+  .rates .rdesc { color: #57503f; font-size: 13.5px; }
+  .rates .leader { flex: 1; border-bottom: 2px dotted #b9b09a; transform: translateY(-4px); min-width: 18px; }
+  .rates .rprice { font-family: Georgia, "Times New Roman", Times, serif; font-size: 21px; font-weight: 700; white-space: nowrap; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 44px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px;
+    border-bottom: 2px solid #171512; padding-bottom: 10px; margin-bottom: 6px;
+  }
+  .sec-head .no {
+    font-family: Georgia, "Times New Roman", Times, serif; font-style: italic;
+    font-size: 17px; color: #14532d;
+  }
+  .sec-head h2 {
+    margin: 0; font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 400; font-size: clamp(26px, 7vw, 34px); line-height: 1.15;
+  }
+
+  /* how it works */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    display: flex; gap: 18px; padding: 16px 2px;
+    border-bottom: 1px solid #d8d0bd; align-items: baseline;
+  }
+  .steps .n {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 30px; line-height: 1; color: #14532d; flex: none; width: 44px;
+  }
+  .steps h3 { margin: 0 0 3px; font-size: 17px; font-weight: 700; }
+  .steps p { margin: 0; color: #454138; font-size: 15px; }
+
+  /* ---------- Form ---------- */
+  .field { padding: 20px 0 4px; border-bottom: 1px solid #d8d0bd; }
+  .field:last-of-type { border-bottom: none; }
+  .field > label, .field > .label {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 17px; font-weight: 700; margin-bottom: 12px;
+  }
+  .field .fno {
+    font-family: Georgia, "Times New Roman", Times, serif; font-style: italic;
+    font-weight: 400; font-size: 15px; color: #14532d; flex: none;
+  }
+  .field .optional { color: #57503f; font-weight: 400; font-size: 14px; }
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%; background: #fffdf6; border: 1px solid #171512; border-radius: 3px;
+    color: #171512; font-size: 17px; padding: 14px 15px; font-family: inherit; outline: none;
+  }
+  textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid #14532d; outline-offset: 1px; }
+  input::placeholder, textarea::placeholder { color: #8a8271; }
+  input.invalid { border-color: #a31621; outline: 1px solid #a31621; }
+  .error { display: none; color: #a31621; font-size: 14.5px; font-weight: 700; margin: 9px 0 4px; }
+  .error.show { display: block; }
+  .field .pad { padding-bottom: 16px; }
+
+  /* video type chips — printed tags, not pills */
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; padding-bottom: 16px; }
+  .chips input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
+  label.chip {
+    display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 3px;
+    background: #fffdf6; border: 1px solid #171512; font-size: 15.5px; font-weight: 600;
+    color: #171512; cursor: pointer; user-select: none;
+  }
+  .chips input:checked + label.chip { background: #171512; color: #f7f3ea; }
+  .chips input:focus-visible + label.chip,
+  .plans input:focus-visible + label.plan { outline: 2px solid #14532d; outline-offset: 2px; }
+
+  /* plans — editorial price rows */
+  .plans { display: grid; gap: 0; padding-bottom: 8px; }
+  label.plan {
+    display: flex; align-items: flex-start; gap: 14px; cursor: pointer; user-select: none;
+    padding: 16px 12px; border: 1px solid transparent; border-bottom: 1px solid #d8d0bd;
+    border-radius: 3px; margin: 0 -12px;
+  }
+  label.plan:last-child { border-bottom-color: transparent; }
+  label.plan .dot {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 5px;
+    border: 1.5px solid #171512; position: relative; background: #fffdf6;
+  }
+  label.plan .info { flex: 1; min-width: 0; }
+  label.plan .pname {
+    font-family: Georgia, "Times New Roman", Times, serif; font-size: 23px; line-height: 1.2;
+  }
+  label.plan .tag {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 12.5px; font-weight: 700; color: #14532d; margin-left: 10px;
+    border-bottom: 2px solid #14532d; padding-bottom: 1px; white-space: nowrap;
+  }
+  label.plan .pdesc { display: block; font-size: 14.5px; color: #454138; margin-top: 3px; line-height: 1.5; }
+  label.plan .price {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 26px; font-weight: 700; white-space: nowrap; line-height: 1.2;
+  }
+  .plans input:checked + label.plan { background: #efe7d3; border-color: #171512; }
+  .plans input:checked + label.plan .dot::after {
+    content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #14532d;
+  }
+
+  /* ---------- Receipt / total ---------- */
+  .receipt { margin-top: 34px; border-top: 2px solid #171512; padding-top: 16px; }
+  .receipt .summary { font-size: 15px; color: #454138; margin: 0 0 14px; }
+  .receipt .summary b { color: #171512; }
+  .receipt .line { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; }
+  .receipt .line .what { font-size: 16px; }
+  .receipt .line .leader { flex: 1; border-bottom: 2px dotted #b9b09a; transform: translateY(-4px); min-width: 18px; }
+  .receipt .line .amt {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .receipt .line.advance .what { font-weight: 700; }
+  .receipt .line.advance .amt { color: #14532d; font-size: 30px; }
+  .receipt .fine { font-size: 13.5px; color: #57503f; margin: 8px 0 0; }
+
+  /* ---------- WhatsApp action ---------- */
+  a.btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-top: 24px; background: #14532d; color: #ffffff; text-decoration: none;
+    font-size: 19px; font-weight: 700; border-radius: 4px; padding: 18px 16px;
+    border: 1px solid #0d3a1f;
+  }
+  a.btn-wa:active { background: #0d3a1f; }
+  a.btn-wa svg { flex: none; }
+  .wa-note { margin: 16px 0 0; color: #33302a; font-size: 15.5px; line-height: 1.65; }
+  .wa-note b { color: #171512; }
+
+  .copy-row { margin-top: 22px; padding-top: 18px; border-top: 1px solid #d8d0bd; }
+  .copy-row p { margin: 0 0 10px; font-size: 14.5px; color: #454138; }
+  button.copy {
+    background: #fffdf6; border: 1px solid #171512; color: #171512; border-radius: 3px;
+    font-size: 15px; font-weight: 700; padding: 12px 20px; cursor: pointer; font-family: inherit;
+  }
+  button.copy:active { background: #efe7d3; }
+  .copy-msg { display: none; color: #14532d; font-size: 15px; font-weight: 700; margin-top: 12px; }
+  .copy-msg.show { display: block; }
+
+  footer {
+    margin-top: 48px; border-top: 3px double #171512; padding-top: 18px;
+    color: #454138; font-size: 14.5px; line-height: 1.7;
+  }
+  footer .fname { font-family: Georgia, "Times New Roman", Times, serif; font-size: 19px; color: #171512; }
+  footer a { color: #14532d; font-weight: 700; }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 18px; }
+    .masthead .inner { padding: 38px 0 28px; }
+    .steps li { padding: 20px 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
   /* ---------- Background: cartoon editor + rang-biranga beat ---------- */
   .bg-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .bg-scene img {
@@ -42,6 +223,9 @@
   @media (prefers-reduced-motion: reduce) {
     .bg-scene img, .bg-beat i { animation: none; }
   }
+
+  .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .sattar-logo { width: clamp(84px, 24vw, 130px); height: auto; border-radius: 18px; flex: none; }
 </style>
 </head>
 <body>
