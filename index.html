@@ -300,15 +300,11 @@
   .card-cartoon .hand {
     position: absolute; display: block; border-radius: 50% 50% 46% 46%;
     background-color: #f6c39a;
-    background-image: repeating-linear-gradient(90deg, transparent 0 7px, rgba(120,60,20,.28) 7px 8px);
+    
     box-shadow: 0 2px 3px rgba(90,45,10,.25);
   }
-  .card-cartoon .hand::before {
-    content: ""; position: absolute; right: 82%; top: 18%; width: 55%; height: 64%;
-    background: #f97316; border-radius: 8px 2px 2px 8px;
-  }
-  .card-cartoon .hand-kb { left: 59.5%; top: 59.5%; width: 8.5%; aspect-ratio: 1.7; animation: typeKb .38s ease-in-out infinite alternate; }
-  .card-cartoon .hand-mouse { left: 63.5%; top: 56.8%; width: 7.5%; aspect-ratio: 1.8; animation: typeMouse .38s ease-in-out infinite alternate-reverse; }
+  .card-cartoon .hand-kb { left: 55.5%; top: 59.8%; width: 7.5%; aspect-ratio: 1.7; animation: typeKb .38s ease-in-out infinite alternate; }
+  .card-cartoon .hand-mouse { left: 59.5%; top: 57.2%; width: 6.5%; aspect-ratio: 1.8; animation: typeMouse .38s ease-in-out infinite alternate-reverse; }
   @keyframes typeKb { from { transform: translate(0,-2px) rotate(-3deg); } to { transform: translate(3px,3px) rotate(3deg); } }
   @keyframes typeMouse { from { transform: translate(3px,2px) rotate(3deg); } to { transform: translate(-2px,-2px) rotate(-3deg); } }
   @media (prefers-reduced-motion: reduce) { .card-cartoon .hand { animation: none; } }
