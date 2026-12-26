@@ -286,6 +286,26 @@
   .masthead h1.blood-name { font-size: clamp(19px, 5.6vw, 38px); letter-spacing: 0; }
   .sattar-logo { width: clamp(64px, 18vw, 100px); }
   .masthead { gap: 10px; }
+
+  /* ---------- Card layout + PC cartoon (andar sirf cartoon animation) ---------- */
+  body { padding: 14px 0 28px; }
+  .wrap {
+    width: calc(100% - 24px); max-width: 680px; margin: 0 auto;
+    background: #fff8e7; border: 2px solid #171512; border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(23,21,18,.22);
+    padding: 6px 18px 42px; overflow-x: hidden;
+  }
+  .pc-cartoon {
+    margin: 20px auto 2px; max-width: 440px; background: #eaf6ff;
+    border: 2px solid #171512; border-radius: 18px; overflow: hidden;
+  }
+  .pc-cartoon svg { display: block; width: 100%; height: auto; }
+  .pc-cartoon .arm { transform-box: fill-box; transform-origin: left center; }
+  .pc-cartoon .arm-a { animation: handTypeA .42s ease-in-out infinite alternate; }
+  .pc-cartoon .arm-b { animation: handTypeB .42s ease-in-out infinite alternate-reverse; }
+  @keyframes handTypeA { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(6deg) translateY(3px); } }
+  @keyframes handTypeB { from { transform: rotate(5deg) translateY(3px); } to { transform: rotate(-5deg) translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .pc-cartoon .arm { animation: none; } }
 </style>
 </head>
 <body>
@@ -315,6 +335,51 @@
       </div>
     </div>
   </header>
+
+
+  <div class="pc-cartoon" aria-hidden="true">
+    <svg viewBox="0 0 440 250" role="img" aria-label="Cartoon PC par edit kar raha hai">
+      <rect x="0" y="0" width="440" height="250" fill="#eaf6ff"/>
+      <circle cx="382" cy="42" r="24" fill="#fde68a"/>
+      <rect x="28" y="202" width="384" height="16" rx="6" fill="#92400e"/>
+      <rect x="52" y="218" width="16" height="24" fill="#78350f"/>
+      <rect x="372" y="218" width="16" height="24" fill="#78350f"/>
+      <!-- monitor -->
+      <rect x="196" y="34" width="196" height="128" rx="12" fill="#172033"/>
+      <rect x="208" y="46" width="172" height="104" rx="7" fill="#ffffff"/>
+      <rect x="218" y="56" width="152" height="46" rx="6" fill="#bae6fd"/>
+      <polygon points="282,66 282,92 304,79" fill="#b3001b"/>
+      <rect x="218" y="112" width="44" height="12" rx="3" fill="#16a34a"/>
+      <rect x="266" y="112" width="38" height="12" rx="3" fill="#f97316"/>
+      <rect x="308" y="112" width="62" height="12" rx="3" fill="#2563eb"/>
+      <rect x="218" y="130" width="70" height="10" rx="3" fill="#ec4899"/>
+      <rect x="292" y="130" width="48" height="10" rx="3" fill="#eab308"/>
+      <rect x="278" y="162" width="32" height="24" fill="#334155"/>
+      <rect x="250" y="186" width="88" height="10" rx="5" fill="#334155"/>
+      <!-- keyboard -->
+      <rect x="196" y="188" width="150" height="18" rx="6" fill="#111827"/>
+      <g fill="#f8fafc"><circle cx="214" cy="197" r="3"/><circle cx="232" cy="197" r="3"/><circle cx="250" cy="197" r="3"/><circle cx="268" cy="197" r="3"/><circle cx="286" cy="197" r="3"/><circle cx="304" cy="197" r="3"/><circle cx="322" cy="197" r="3"/></g>
+      <ellipse cx="372" cy="197" rx="18" ry="10" fill="#111827"/>
+      <!-- boy -->
+      <path d="M62 206 L76 138 Q112 118 148 138 L162 206 Z" fill="#14532d"/>
+      <circle cx="112" cy="92" r="42" fill="#f2c29b"/>
+      <path d="M70 88 Q74 44 112 44 Q150 44 154 88 Q136 62 112 64 Q88 62 70 88Z" fill="#171512"/>
+      <path d="M68 92 Q68 52 112 50 Q156 52 156 92" fill="none" stroke="#b3001b" stroke-width="10" stroke-linecap="round"/>
+      <rect x="58" y="84" width="20" height="34" rx="9" fill="#b3001b"/>
+      <rect x="146" y="84" width="20" height="34" rx="9" fill="#b3001b"/>
+      <circle cx="96" cy="94" r="4" fill="#171512"/><circle cx="128" cy="94" r="4" fill="#171512"/>
+      <path d="M98 112 Q112 122 126 112" fill="none" stroke="#171512" stroke-width="4" stroke-linecap="round"/>
+      <!-- arms / hands on keyboard and mouse -->
+      <g class="arm arm-a">
+        <path d="M140 150 Q190 168 232 190" fill="none" stroke="#14532d" stroke-width="24" stroke-linecap="round"/>
+        <circle cx="238" cy="192" r="13" fill="#f2c29b"/>
+      </g>
+      <g class="arm arm-b">
+        <path d="M148 166 Q250 178 356 192" fill="none" stroke="#0f3d22" stroke-width="22" stroke-linecap="round"/>
+        <circle cx="364" cy="193" r="13" fill="#f2c29b"/>
+      </g>
+    </svg>
+  </div>
 
   <section aria-labelledby="howHead">
     <div class="sec-head"><span class="no">No. 1</span><h2 id="howHead">Kaise hoga?</h2></div>
